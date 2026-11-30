@@ -47,14 +47,24 @@ CODON_TO_AA = {a + b + c: aa for (a, b, c), aa in zip(
     "FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG")}
 
 
+_COMP = str.maketrans("ACGT", "TGCA")
+
+
 def load_mut96_weights(path):
-    """{(context, ref, alt): rate} for methylation level 0, as merged.load_mut96_weights"""
+    """{(context, ref, alt): rate} for methylation level 0, for all four reference bases.
+
+    The table is strand-collapsed: it lists only reference A and C (96 rows). A change at a
+    G or T is the same mutation read on the other strand, so it takes the rate of the reverse
+    complement (e.g. AGT G>A = ACT C>T). merged.load_mut96_weights looks rates up as written,
+    so it finds none for G and T and silently drops half of all changes."""
     w = {}
     for line in open(path, encoding="utf-8"):
         cols = line.split()
         if len(cols) < 5 or cols[0].lower() == "context" or cols[3] != "0":
             continue
-        w[(cols[0].upper(), cols[1].upper(), cols[2].upper())] = float(cols[4])
+        ctx, ref, alt, mu = cols[0].upper(), cols[1].upper(), cols[2].upper(), float(cols[4])
+        w[(ctx, ref, alt)] = mu
+        w[(ctx.translate(_COMP)[::-1], ref.translate(_COMP), alt.translate(_COMP))] = mu
     return w
 
 BASES = "ACGT"

@@ -3,32 +3,32 @@ percentile = share of null sequences below the real CDS (50 = chance; low = real
 
 == effect: ddg
 group                                       genes median pct  pct<50  pct<5 pct>95  median z  Wilcoxon p (z vs 0)
-all genes                                    2390       51.2   49.1%   4.6%   5.7%     0.031               0.0602
-membrane_go = True                            644       56.1   45.2%   4.8%   6.2%     0.139              0.00589
-membrane_go = False                          1746       49.6   50.6%   4.6%   5.6%     0.000                0.637
-expression low (median TPM 0.0-3.8)           797       52.6   47.4%   4.0%   5.6%     0.073               0.0569
-expression mid (median TPM 3.8-23.5)          796       51.8   48.5%   6.2%   5.9%     0.049                0.343
-expression high (median TPM 23.5-inf)         797       48.8   51.4%   3.8%   5.6%    -0.061                0.684
-Spearman z vs log median TPM: rho -0.018, p 0.397
+all genes                                    2390       63.7   35.6%   2.2%   9.1%     0.360             1.19e-61
+membrane_go = True                            644       65.4   32.3%   1.1%  10.4%     0.406             1.83e-25
+membrane_go = False                          1746       63.0   36.8%   2.6%   8.6%     0.342             6.35e-39
+expression low (median TPM 0.0-3.8)           797       61.9   36.3%   3.0%   8.3%     0.314             1.73e-16
+expression mid (median TPM 3.8-23.5)          796       63.9   34.7%   1.9%   9.8%     0.372             2.42e-23
+expression high (median TPM 23.5-inf)         797       64.3   35.9%   1.6%   9.3%     0.380             8.68e-26
+Spearman z vs log median TPM: rho 0.024, p 0.249
 
 == effect: pos_sq
 group                                       genes median pct  pct<50  pct<5 pct>95  median z  Wilcoxon p (z vs 0)
-all genes                                    2390       50.3   49.6%   4.6%   5.3%    -0.012                0.426
-membrane_go = True                            644       55.1   46.1%   5.0%   5.4%     0.117               0.0143
-membrane_go = False                          1746       49.4   50.9%   4.4%   5.2%    -0.035                0.548
-expression low (median TPM 0.0-3.8)           797       50.1   49.8%   3.6%   5.1%    -0.023                  0.3
-expression mid (median TPM 3.8-23.5)          796       50.8   49.1%   5.5%   4.8%    -0.017                0.862
-expression high (median TPM 23.5-inf)         797       50.0   49.8%   4.5%   5.9%    -0.004                0.578
-Spearman z vs log median TPM: rho -0.002, p 0.911
+all genes                                    2390       55.8   44.4%   3.3%   6.4%     0.136             2.42e-12
+membrane_go = True                            644       58.3   42.7%   2.5%   8.1%     0.209              7.9e-08
+membrane_go = False                          1746       54.8   45.0%   3.6%   5.8%     0.117             8.57e-07
+expression low (median TPM 0.0-3.8)           797       54.4   46.4%   3.0%   6.0%     0.106              0.00139
+expression mid (median TPM 3.8-23.5)          796       55.3   43.6%   3.5%   6.8%     0.127             2.92e-05
+expression high (median TPM 23.5-inf)         797       57.5   43.0%   3.4%   6.4%     0.207             2.48e-06
+Spearman z vs log median TPM: rho 0.013, p 0.544
 
 == effect: destab
 group                                       genes median pct  pct<50  pct<5 pct>95  median z  Wilcoxon p (z vs 0)
-all genes                                    2390       50.6   49.5%   5.1%   5.4%     0.012                0.247
-membrane_go = True                            644       51.5   49.1%   5.3%   5.0%     0.042                0.479
-membrane_go = False                          1746       50.3   49.7%   5.0%   5.6%     0.002                0.355
-expression low (median TPM 0.0-3.8)           797       51.0   49.2%   5.6%   4.3%     0.004                0.508
-expression mid (median TPM 3.8-23.5)          796       52.4   48.5%   5.2%   6.4%     0.071                 0.18
-expression high (median TPM 23.5-inf)         797       49.4   50.8%   4.5%   5.5%    -0.012                0.952
-Spearman z vs log median TPM: rho -0.004, p 0.858
+all genes                                    2390       63.9   35.6%   2.5%  10.3%     0.367             8.42e-65
+membrane_go = True                            644       64.7   34.0%   3.1%  11.2%     0.390              1.7e-19
+membrane_go = False                          1746       63.7   36.2%   2.2%  10.0%     0.362             4.28e-47
+expression low (median TPM 0.0-3.8)           797       62.9   36.3%   2.8%   9.3%     0.335             7.37e-20
+expression mid (median TPM 3.8-23.5)          796       63.8   35.3%   1.6%  10.3%     0.365             3.17e-25
+expression high (median TPM 23.5-inf)         797       66.5   35.3%   3.0%  11.3%     0.437             2.52e-23
+Spearman z vs log median TPM: rho 0.025, p 0.24
 
-per-gene mean ddG of possible new missense mutations (real CDS): median 0.88, 5-95% 0.37 to 1.29 kcal/mol
+per-gene mean ddG of possible new missense mutations (real CDS): median 1.42, 5-95% 0.50 to 2.10 kcal/mol

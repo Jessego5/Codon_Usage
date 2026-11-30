@@ -104,6 +104,10 @@ def load_mut96_weights(path_to_table):
 
         mu_val = float(mu) #String to float
         wt[(context, ref, alt)] = mu_val
+        # the table is strand-collapsed (reference A or C only); a change at G or T is the same
+        # mutation on the other strand, so it takes the rate of the reverse complement
+        _comp = {"A": "T", "C": "G", "G": "C", "T": "A"}
+        wt[("".join(_comp[b] for b in reversed(context)), _comp[ref], _comp[alt])] = mu_val
     return wt
 
 # ===== weighted MSE per codon using Grantham distance =====
