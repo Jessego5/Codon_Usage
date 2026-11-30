@@ -1,0 +1,4 @@
+target_aa,uniprot,aa_length,pdb_id,chain_id,resolution,coverage,structure_residues,numbering_offset,identity,reachable_mutations_in_structure,pilot_mutations
+100,P33764,101,3nso,A,1.45,1.0,94,0,1.0,695,100
+300,Q969T7,300,7zee,A,1.36,1.0,282,0,0.993,2208,100
+500,Q16647,500,3b6h,A,1.62,0.966,469,0,0.998,3801,100

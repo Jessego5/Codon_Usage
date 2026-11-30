@@ -1,0 +1,21 @@
+# created on CHTC or when unpacking results; too large or regenerated
+__pycache__/
+structures/
+pilot_genes/
+genes/
+batches/
+reports/
+logs/
+*.dag
+*.dag.*
+*.sub
+*.sh
+dagman.config
+plan.json
+foldx.sif
+results/*.tar.gz
+results/genes/
+results/batches/
+results/reports/
+results/plan.json
+results/*.log
